@@ -4,6 +4,8 @@ import dotenv from 'dotenv';
 import { notFound } from './middleware/errorMiddleware.js';
 import { errorHandler } from './middleware/errorMiddleware.js';
 import authRoutes from './routes/authRoutes.js';
+import incidentRoutes from './routes/incidentRoutes.js';
+import deploymentRoutes from './routes/deploymentRoutes.js';
 dotenv.config();
 
 const app = express();
@@ -21,6 +23,8 @@ app.get('/api/health', (req, res) => {
 });
 
 app.use('/api/auth', authRoutes);
+app.use('/api/incidents', incidentRoutes);
+app.use('/api/deployments', deploymentRoutes);
 
 app.use(notFound);
 app.use(errorHandler);
