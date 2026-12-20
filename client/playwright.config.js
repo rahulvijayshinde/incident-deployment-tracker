@@ -12,14 +12,19 @@ export default defineConfig({
     {
       command: 'npm --prefix ../server start',
       url: 'http://localhost:5000/api/health',
-      reuseExistingServer: false,
-      timeout: 120000
+      reuseExistingServer: !process.env.CI,
+      timeout: 120_000,
+      env: { NODE_ENV: 'test', ENABLE_E2E_CLEANUP: 'true' },
+      stdout: 'pipe',
+      stderr: 'pipe'
     },
     {
       command: 'npm run dev -- --host localhost --strictPort',
       url: 'http://localhost:5173',
-      reuseExistingServer: false,
-      timeout: 120000
+      reuseExistingServer: !process.env.CI,
+      timeout: 60_000,
+      stdout: 'pipe',
+      stderr: 'pipe'
     }
   ]
 });
