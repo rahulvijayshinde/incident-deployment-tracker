@@ -9,7 +9,7 @@ import deploymentRoutes from './routes/deploymentRoutes.js';
 dotenv.config();
 
 const app = express();
-const CLIENT_ORIGIN = process.env.CLIENT_ORIGIN || 'http://localhost:3000';
+const CLIENT_ORIGIN = process.env.CLIENT_ORIGIN || 'http://localhost:5173';
 
 app.use(cors({
   origin: CLIENT_ORIGIN,
